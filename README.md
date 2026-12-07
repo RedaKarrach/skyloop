@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo-wordmark.png" width="860" alt="SkyLoop: purple team on AWS"></p>
+
 # SkyLoop — AI multi-agent layer
 
 Two AI layers for the SkyLoop purple-team project. **Both only advise or

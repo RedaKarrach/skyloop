@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SkyLoop logo: a red attack arrow and a blue defense arrow forming one loop around a cloud">
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#2a1250"/><stop offset="1" stop-color="#08040f"/></radialGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+<clipPath id="tile"><rect x="6" y="6" width="500" height="500" rx="112"/></clipPath>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a6a"/><stop offset="1" stop-color="#ff2e63"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#56b4ff"/><stop offset="1" stop-color="#3d5bff"/></linearGradient><linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9ccff"/></linearGradient>
+</defs>
+<rect x="6" y="6" width="500" height="500" rx="112" fill="url(#bg)" stroke="#3a1d66" stroke-width="2"/>
+<g clip-path="url(#tile)">
+
+<ellipse cx="256" cy="256" rx="170" ry="150" fill="#9b5cff" opacity=".18" filter="url(#haze)"/>
+<g fill="none" stroke-width="30" stroke-linecap="round">
+  <path d="M110,300 A156,156 0 0 1 380,150" stroke="url(#red)"/>
+  <path d="M402,212 A156,156 0 0 1 132,362" stroke="url(#blue)"/>
+</g>
+<path d="M366,116 L424,150 L360,182 Z" fill="#ff5a6a"/>
+<path d="M146,396 L88,362 L152,330 Z" fill="#4d8bff"/>
+<!-- the cloud they loop around -->
+<path d="M196,318 C166,318 150,298 156,276 C162,256 182,248 198,252 C204,226 228,212 254,218 C270,196 308,194 324,218 C350,214 370,234 366,258 C388,262 400,282 392,302 C386,316 372,318 360,318 Z" fill="url(#cloud)"/>
+<path d="M190,300 H360" stroke="#9b5cff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+<!-- target and shield on the cloud -->
+<circle cx="236" cy="274" r="16" fill="none" stroke="#ff5a6a" stroke-width="6"/><circle cx="236" cy="274" r="5" fill="#ff5a6a"/>
+<path d="M300,256 L322,264 V280 C322,292 312,300 300,304 C288,300 278,292 278,280 V264 Z" fill="#4d8bff"/>
+
+</g>
+</svg>
