@@ -8,6 +8,10 @@ The lab has three zones:
 - the **SOC laptop**, which runs Wazuh and the AI agents locally in Docker;
 - the **attacker**, who stays outside both and only uses what a real attacker would have: the public web app and the AWS API.
 
+![Architecture: from the attack surface to the defense plan](architecture-aws.png)
+
+The detailed view below adds the network and boot details (ports, SSM, Tailscale) the overview leaves out:
+
 ```mermaid
 flowchart TB
     subgraph found["Terraform stack 1: foundation (free, always up)"]

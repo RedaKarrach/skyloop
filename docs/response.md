@@ -27,6 +27,10 @@ sequenceDiagram
     AWS-->>A: InvalidClientTokenId
 ```
 
+The same flow end to end, with the two tracks side by side — the real-time rule-based response, then the slower detection and analysis:
+
+![Sequence: a leaked key, caught in real time and analysed](sequence-flow.png)
+
 Two AWS services do the work, both in the free plan:
 
 - **Amazon EventBridge** is an event bus. It receives every API call recorded by CloudTrail as it happens, and runs a target when a call matches a rule.

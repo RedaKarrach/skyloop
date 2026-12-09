@@ -39,45 +39,9 @@ The question behind the project: **can a small team detect realistic cloud attac
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    attacker(["Attacker<br/>Kali Linux"])
+From the attacker's surface to the free defense stack: the vulnerable AWS app on the left, what watches it on the right (diagram labels in French).
 
-    subgraph aws["AWS account (free plan, us-east-1)"]
-        direction TB
-        sg["Security group<br/>HTTP 80, team IPs only"]
-        subgraph ec2["EC2 t3.small, IMDSv2 required"]
-            app["PacketNest<br/>nginx + Django + PostgreSQL"]
-            agent["Wazuh agent"]
-        end
-        role["IAM instance role"]
-        s3cap[("S3 captures bucket")]
-        secret[("Secrets Manager<br/>DB password")]
-        trail["CloudTrail"]
-        s3logs[("S3 CloudTrail bucket")]
-        eb["EventBridge rule"]
-        lambda["Lambda<br/>key quarantine"]
-        iam["IAM users<br/>watched keys"]
-    end
-
-    subgraph soc["SOC laptop (Docker)"]
-        wazuh["Wazuh manager,<br/>indexer, dashboard"]
-        ai["AI agents<br/>triage + correlation"]
-        analyst(["Analyst"])
-    end
-
-    attacker -- "web attacks" --> sg --> app
-    attacker -- "AWS API with stolen or leaked key" --> trail
-    app -. "temporary credentials" .- role
-    role --> s3cap
-    role --> secret
-    trail --> s3logs
-    trail --> eb --> lambda -- "set keys Inactive" --> iam
-    s3logs -- "read-only user" --> wazuh
-    agent -- "nginx + app logs<br/>over Tailscale" --> wazuh
-    wazuh --> ai --> analyst
-    wazuh --> analyst
-```
+![Architecture: from the attack surface to the defense plan](docs/architecture-aws.png)
 
 - **Two Terraform stacks.** The *foundation* (bucket, secret, IAM users and roles, the response Lambda) is free and stays up. The *app* stack (the EC2 instance) is the only thing that costs money, so it is destroyed after each session and rebuilt with one `terraform apply`. The instance installs Docker, the Wazuh agent and the app by itself at boot.
 - **Hardening.** IMDSv2 is required, there is no SSH (admin goes through SSM), port 80 only accepts the team's IPs, and the DB password comes from Secrets Manager at boot.
