@@ -87,6 +87,10 @@ More in [docs/architecture.md](docs/architecture.md).
 
 ## The two attacks, and what caught them
 
+The main scenario at a glance: a web flaw turns into a cloud compromise, and the blue side sees and contains it (diagram labels in French).
+
+![Cloud pivot through RCE and IMDSv2: attack path and detection](docs/attack-path.png)
+
 **Scenario A, the web chain.** An authenticated user of one company goes all the way to the server's AWS credentials.
 
 | Step | ATT&CK | Caught by | Source |

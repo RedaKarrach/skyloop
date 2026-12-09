@@ -6,6 +6,10 @@ The attacks were run by my teammate from a Kali Linux machine, against our own A
 
 This page describes the chains at the level needed to understand the detection and response; it is not a how-to and does not give working exploit payloads.
 
+The main scenario in one picture — code execution on the web app leads to stealing the instance role's credentials, which are then used against the AWS API and caught by rule 100113 (diagram labels in French):
+
+![Cloud pivot through RCE and IMDSv2: attack path and detection](attack-path.png)
+
 ```mermaid
 flowchart LR
     subgraph A["Scenario A: web chain"]
